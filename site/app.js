@@ -303,19 +303,18 @@
     return '電量正常 👍';
   }
 
-  // 到 Jamf School 後台的裝置清單排查。Jamf School 的裝置詳情網址需要 UDID，
-  // 但本監控站刻意不儲存 UDID（去識別化），所以改開裝置清單頁，
-  // 登入後用裝置名稱或資產編號搜尋這台。登入由網管自己完成，這裡不放帳密。
+  // 到 Jamf School 後台的裝置詳情頁排查。詳情網址需要 UDID，data.json 因此
+  // 帶有 UDID（僅供組連結；詳情頁仍需網管帳號登入）。登入由網管自己完成，這裡不放帳密。
   function jamfUrlOf(d) {
     const base = /^https:\/\/[\w.-]+$/.test(data.jamfUrl || '') ? data.jamfUrl : '';
     if (!base) return '';
-    return `${base}/devices`;
+    return d.udid ? `${base}/devices/details/${encodeURIComponent(d.udid)}` : `${base}/devices`;
   }
   function jamfLink(d) {
     const url = jamfUrlOf(d);
     if (!url) return '';
     return `<a class="btn jamf-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🔧 到 Jamf 排查這台（另開分頁）</a>
-      <p class="jamf-note">需要網管帳號登入 Jamf School；開啟裝置清單後，搜尋「${esc(d.assetTag || d.name)}」即可找到這台。</p>`;
+      <p class="jamf-note">需要網管帳號登入 Jamf School，登入後會直接開啟「${esc(d.name)}」的裝置詳情。</p>`;
   }
 
   function openDetail(id) {

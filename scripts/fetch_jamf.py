@@ -158,6 +158,9 @@ def sanitize(raw_devices, location_id):
                 bat = float(bat)
             except ValueError:
                 bat = None
+        # Jamf School 的 batteryLevel 是 0–1 小數（1＝100%），換算成百分比
+        if isinstance(bat, (int, float)) and 0 <= bat <= 1:
+            bat = round(bat * 100)
         if isinstance(bat, float) and bat.is_integer():
             bat = int(bat)
         out.append({
@@ -166,10 +169,23 @@ def sanitize(raw_devices, location_id):
             "assetTag": str(x.get("assetTag") or ""),
             "model": str(x.get("model") or ""),
             "battery": bat if isinstance(bat, (int, float)) else None,
-            "lastCheckin": x.get("lastCheckin"),
+            "lastCheckin": fix_checkin(x.get("lastCheckin")),
             "groups": group_names(x.get("groups")),
         })
     return out
+
+
+def fix_checkin(s):
+    """Jamf School 的 lastCheckin 是台灣本地時間卻帶 Z 後綴（實測：抓取當下出現
+    未來時間）。把牆鐘時間視為台灣時間，換算成真正的 UTC ISO 字串。"""
+    if not s:
+        return s
+    try:
+        v = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except (ValueError, TypeError, AttributeError):
+        return s
+    local = v.replace(tzinfo=None).replace(tzinfo=TPE)
+    return iso(local)
 
 
 def parse_time(s):

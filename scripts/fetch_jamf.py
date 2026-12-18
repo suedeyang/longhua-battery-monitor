@@ -165,14 +165,22 @@ def sanitize(raw_devices, location_id):
             bat = int(bat)
         out.append({
             "id": did,
+            "udid": udid,
             "name": str(x.get("name") or ""),
             "assetTag": str(x.get("assetTag") or ""),
-            "model": str(x.get("model") or ""),
+            "model": model_name(x.get("model")),
             "battery": bat if isinstance(bat, (int, float)) else None,
             "lastCheckin": fix_checkin(x.get("lastCheckin")),
             "groups": group_names(x.get("groups")),
         })
     return out
+
+
+def model_name(m):
+    """Jamf School 的 model 是物件（{name, identifier, type}），取顯示名稱。"""
+    if isinstance(m, dict):
+        return str(m.get("name") or m.get("identifier") or "")
+    return str(m or "")
 
 
 def fix_checkin(s):
@@ -374,7 +382,7 @@ def build(devs, prev, now):
             trend = hist[-1][1] - hist[-2][1]
 
         out.append({
-            "id": did, "name": name, "assetTag": x["assetTag"], "cart": cart, "cartLabel": cart_label,
+            "id": did, "udid": x.get("udid", ""), "name": name, "assetTag": x["assetTag"], "cart": cart, "cartLabel": cart_label,
             "kind": kind, "slot": slot, "model": x["model"], "battery": bat,
             "reportedAt": iso(rep), "contactAt": iso(contact), "trend": trend,
             "flags": flags, "nightOf": night_of, "history": hist,

@@ -1,0 +1,37 @@
+{
+    "_\u5206\u8eca\u8aaa\u660e": "\u9f8d\u83ef\u88dd\u7f6e\u547d\u540d\u70ba\u300c\u73ed\u7d1a\u4ee3\u865f-\u8eca\u5b57\u6bcd\u683c\u865f\u300d\uff1a111-A01\uff1d111 \u73ed\u3001A \u8eca 01 \u683c\uff1b111-B31\uff1dB \u8eca 31 \u683c\uff1b115-GC01\uff1dGC \u8eca 01 \u683c\u3002namePattern \u64f7\u53d6 key\uff1d\u8eca\u5b57\u6bcd\u6bb5\u3001slot\uff1d\u683c\u865f\u6578\u5b57\u3002carts \u672a\u5217\u7684\u8eca\u6703\u81ea\u52d5\u5efa\u8eca\uff0c\u6a19\u7c64\u7528 autoCartLabel\uff08\u5982 A\u2192A\u8eca\uff09\uff0ckind \u9810\u8a2d student\uff1b\u8001\u5e2b\u6a5f\u7684\u8eca\u5b57\u6bcd\u586b\u5165 teacherKeys\uff08\u53ea\u986f\u793a\u3001\u4e0d\u5217\u5165\u5f85\u6aa2\u67e5\uff09\u3002\u82e5\u8981\u81ea\u8a02\u67d0\u53f0\u8eca\u7684\u986f\u793a\u540d\u7a31\u6216\u6539\u7528 Jamf \u7fa4\u7d44\u5206\u8eca\uff0c\u5728 carts \u52a0\u4e00\u7b46 {\"key\":\"A\",\"label\":\"A\u8eca\uff08\u4e00\u5e74\u7d1a\uff09\"} \u6216 {\"group\":\"\u7fa4\u7d44\u540d\u7a31\",\"label\":\"...\"} \u5373\u53ef\uff0ccarts \u7684\u8a2d\u5b9a\u512a\u5148\u65bc\u81ea\u52d5\u5efa\u8eca\u3002classifyOrder \u70ba\u6bd4\u5c0d\u9806\u5e8f\u3002",
+    "_\u8aaa\u660e": "\u9f8d\u83ef\u570b\u5c0f Jamf School \u7248\u8a2d\u5b9a\u3002\u6539\u5b8c\u63a8\u4e0a GitHub \u5c31\u6703\u81ea\u52d5\u5957\u7528\u3002",
+    "autoCartKind": "student",
+    "autoCartLabel": "{key}\u8eca",
+    "carts": [],
+    "classifyOrder": [
+        "group",
+        "pattern",
+        "name",
+        "assetTag"
+    ],
+    "historyDays": 14,
+    "jamfBaseUrl": "https://twboekaohsiung.jamfcloud.com/api",
+    "jamfConsoleUrl": "https://twboekaohsiung.jamfcloud.com",
+    "jamfLocationId": 198,
+    "namePattern": "^\\d{3}-(?P<key>[A-Za-z]+)(?P<slot>\\d+)$",
+    "night": {
+        "end": "07:30",
+        "start": "00:00"
+    },
+    "otherLabel": "\u5176\u4ed6",
+    "school": {
+        "fullName": "\u9ad8\u96c4\u5e02\u9f13\u5c71\u5340\u9f8d\u83ef\u570b\u6c11\u5c0f\u5b78",
+        "shortName": "\u9f8d\u83ef\u570b\u5c0f",
+        "team": "\u8cc7\u8a0a\u7d44"
+    },
+    "teacherKeys": [],
+    "thresholds": {
+        "critical": 20,
+        "low": 50,
+        "nightFull": 80,
+        "softStaleHours": 72,
+        "staleHours": 120
+    },
+    "utcOffsetHours": 8
+}

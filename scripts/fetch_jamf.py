@@ -104,8 +104,14 @@ class JamfSchool:
             "Accept": "application/json",
         }
 
-    def devices(self):
-        req = urllib.request.Request(self.base + "/devices", headers=self.headers)
+    def devices(self, location_id=None):
+        # 2026-12-19 實測：?location=198 可在伺服器端只回本校 837 台
+        # （1.09 MB；不帶參數是全租戶 45,615 台、53.6 MB；?locationId= 無效）。
+        # 客戶端 sanitize 仍會再依 locationId 過濾一次，雙重保險。
+        path = "/devices"
+        if location_id:
+            path += f"?location={location_id}"
+        req = urllib.request.Request(self.base + path, headers=self.headers)
         with urllib.request.urlopen(req, timeout=120) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
         return extract_list(payload)
@@ -500,8 +506,8 @@ def main():
     else:
         jamf = JamfSchool(os.environ["JAMF_BASE_URL"], os.environ["JAMF_NETWORK_ID"],
                           os.environ["JAMF_API_KEY"])
-        raw = jamf.devices()
-        log(f"Jamf School 租戶共回傳 {len(raw)} 台裝置，開始依 Location {location_id} 過濾")
+        raw = jamf.devices(location_id)
+        log(f"Jamf School 依 Location {location_id} 回傳 {len(raw)} 台裝置")
     devs = sanitize(raw, location_id)
     log(f"過濾後本校裝置 {len(devs)} 台（已排除其他學校與已刪除裝置）")
     if not devs:
